@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="oSUMMIT 2027 (placeholder image)">
+  <defs>
+    <linearGradient id="g_hero-poster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1f14"/><stop offset="1" stop-color="#243018"/>
+    </linearGradient>
+    <pattern id="d_hero-poster" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#C6F24E" opacity="0.10"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g_hero-poster)"/>
+  <rect width="1600" height="900" fill="url(#d_hero-poster)"/>
+  <g font-family="'Space Grotesk', system-ui, sans-serif" fill="#F5F5F3">
+    <text x="48" y="810" font-size="34" font-weight="600" opacity="0.92">oSUMMIT 2027</text>
+    <text x="48" y="852" font-size="18" font-weight="400" fill="#C6F24E" opacity="0.85" font-family="Roboto, system-ui, sans-serif">placeholder · 1600×900</text>
+  </g>
+</svg>

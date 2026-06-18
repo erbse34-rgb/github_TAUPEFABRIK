@@ -1,0 +1,231 @@
+/* =============================================================
+   oSUMMIT 2027 — interactions
+   nav · mobile menu · hero sound-cursor · countdown ·
+   overview shader · voices stack · flip cards · map arcs · footer reveal
+   All motion respects prefers-reduced-motion.
+   ============================================================= */
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  const $ = (s, ctx = document) => ctx.querySelector(s);
+  const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
+
+  /* ---------- A · Nav: solid on scroll ---------- */
+  const nav = $("#nav");
+  const onScrollNav = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+  onScrollNav();
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+
+  /* ---------- B · Hero parallax: text rows lag behind the image ---------- */
+  const heroMedia = $("#hero .hero__media");
+  const heroInner = $("#hero .hero__inner");
+  if (heroMedia && heroInner && !reduceMotion) {
+    const IMG_RATE = 0.10;   // image moves nearly with the page (the "motive")
+    const TXT_RATE = 0.34;   // text shifts down → scrolls noticeably slower than the image
+    let heroH = $("#hero").offsetHeight;
+    let pTicking = false;
+    const applyParallax = () => {
+      pTicking = false;
+      const y = window.scrollY;
+      if (y > heroH) return;               // skip once the hero is out of view
+      heroMedia.style.transform = `translate3d(0, ${y * IMG_RATE}px, 0)`;
+      heroInner.style.transform = `translate3d(0, ${y * TXT_RATE}px, 0)`;
+      heroInner.style.opacity = String(Math.max(0, 1 - (y / heroH) * 0.85));
+    };
+    const onScrollParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(applyParallax); } };
+    window.addEventListener("scroll", onScrollParallax, { passive: true });
+    window.addEventListener("resize", () => { heroH = $("#hero").offsetHeight; applyParallax(); });
+    applyParallax();
+  }
+
+  /* ---------- A · Slide-in drawer menu (ref: animated-menu) ---------- */
+  const toggle = $("#navToggle");
+  const drawer = $("#navDrawer");
+  const scrim = $("#navScrim");
+  const closeBtn = $("#navClose");
+  const isOpen = () => document.body.classList.contains("menu-open");
+  let lastFocus = null;
+
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.setAttribute("aria-hidden", String(!open));
+    drawer.style.transform = "";          // clear any drag offset
+    if (open) {
+      lastFocus = document.activeElement;
+      const first = $(".nav__drawer-list a", drawer);
+      if (first) first.focus();
+    } else if (lastFocus) {
+      lastFocus.focus();
+    }
+  };
+
+  toggle.addEventListener("click", () => setMenu(!isOpen()));
+  closeBtn.addEventListener("click", () => setMenu(false));
+  scrim.addEventListener("click", () => setMenu(false));
+  $$("a", drawer).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) setMenu(false);
+    // basic focus trap inside the open drawer
+    if (e.key === "Tab" && isOpen()) {
+      const f = $$("a[href], button", drawer).filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* Drag-to-close (pointer): swipe the drawer left past a threshold */
+  let dragStartX = null, dragging = false, dragX = 0;
+  const drawerW = () => drawer.offsetWidth || 320;
+  drawer.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; dragging = false; dragX = 0; });
+  drawer.addEventListener("pointermove", (e) => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    if (!dragging && dx < -10) { dragging = true; drawer.classList.add("is-dragging"); }
+    if (dragging) { dragX = Math.max(-drawerW(), Math.min(0, dx)); drawer.style.transform = `translateX(${dragX}px)`; }
+  });
+  const endDrag = () => {
+    if (dragStartX === null) return;
+    if (dragging) {
+      drawer.classList.remove("is-dragging");
+      drawer.style.transform = "";
+      if (dragX < -90) setMenu(false);
+    }
+    dragStartX = null; dragging = false; dragX = 0;
+  };
+  drawer.addEventListener("pointerup", endDrag);
+  drawer.addEventListener("pointercancel", endDrag);
+
+  /* ---------- B · Hero sound-toggle cursor (signature) ---------- */
+  const hero = $("#hero");
+  const cursor = $("#soundCursor");
+  const cursorLabel = $("#soundCursorLabel");
+  const fallback = $("#soundFallback");
+  const video = $("#heroVideo");
+  let soundOn = false;
+
+  const applySound = () => {
+    if (video) video.muted = !soundOn;
+    if (video && soundOn && video.paused) video.play().catch(() => {});
+    cursor.classList.toggle("is-on", soundOn);
+    if (cursorLabel) cursorLabel.textContent = soundOn ? "Sound on" : "Sound off";
+    fallback.setAttribute("aria-pressed", String(soundOn));
+    fallback.style.borderColor = soundOn ? "var(--accent)" : "";
+    fallback.style.color = soundOn ? "var(--accent)" : "";
+  };
+  const toggleSound = () => { soundOn = !soundOn; applySound(); };
+
+  if (isTouch || reduceMotion) {
+    // Fallback: a plain, always-visible mute button; no cursor hijack.
+    fallback.style.display = "grid";
+    fallback.addEventListener("click", toggleSound);
+  } else {
+    hero.classList.add("cursor-active");
+    hero.addEventListener("pointerenter", () => cursor.classList.add("is-visible"));
+    hero.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+    hero.addEventListener("pointermove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+    // Click anywhere in the hero (but not on links/buttons) toggles sound.
+    hero.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      toggleSound();
+    });
+  }
+  applySound();
+
+  /* ---------- B · Countdown to 24 Jul 2027, 09:30 ---------- */
+  const target = new Date(2027, 6, 24, 9, 30, 0).getTime();
+  const cd = {
+    days: $('[data-cd="days"]'), hours: $('[data-cd="hours"]'),
+    mins: $('[data-cd="mins"]'), secs: $('[data-cd="secs"]'),
+  };
+  const pad = (n) => String(n).padStart(2, "0");
+  const tick = () => {
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    if (cd.days) cd.days.textContent = d;
+    if (cd.hours) cd.hours.textContent = pad(h);
+    if (cd.mins) cd.mins.textContent = pad(m);
+    if (cd.secs) cd.secs.textContent = pad(s);
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- D · Voices: scroll-stacked cards ---------- */
+  const voiceCards = $$(".voice-card");
+  if (voiceCards.length && !reduceMotion) {
+    const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 76;
+    const stickyTop = navH + window.innerHeight * 0.04;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      voiceCards.forEach((card, i) => {
+        // how many later cards have reached the sticky line and stacked on top
+        let above = 0;
+        for (let j = i + 1; j < voiceCards.length; j++) {
+          if (voiceCards[j].getBoundingClientRect().top <= stickyTop + 2) above++;
+        }
+        const scale = Math.max(0.86, 1 - above * 0.045);
+        const lift = above * -10;
+        card.style.transform = `translateY(${lift}px) scale(${scale})`;
+        card.style.opacity = String(Math.max(0.5, 1 - above * 0.14));
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  /* ---------- E · Flip cards: tap + keyboard ---------- */
+  $$(".flip").forEach((flip) => {
+    const flipIt = () => flip.classList.toggle("is-flipped");
+    flip.addEventListener("click", flipIt);
+    flip.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipIt(); }
+    });
+  });
+
+  /* ---------- J · Map arcs: dash-draw when in view ---------- */
+  const mapSvg = $("#mapSvg");
+  if (mapSvg) {
+    const arcs = $$("[data-arc]", mapSvg);
+    arcs.forEach((p) => {
+      const len = p.getTotalLength();
+      p.style.setProperty("--len", len);
+    });
+    if (reduceMotion) {
+      arcs.forEach((p) => p.classList.add("animate"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            arcs.forEach((p) => p.classList.add("animate"));
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      io.observe(mapSvg);
+    }
+  }
+
+  /* ---------- K · Footer image slide-in ---------- */
+  const footerImage = $("#footerImage");
+  if (footerImage && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) footerImage.classList.add("is-revealed"); });
+    }, { threshold: 0.25 });
+    io.observe(footerImage);
+  } else if (footerImage) {
+    footerImage.classList.add("is-revealed");
+  }
+})();
