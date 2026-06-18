@@ -13,5 +13,8 @@ Thumbs.db
 .agents/
 skills-lock.json
 
+# Claude Code local settings (personal, machine-specific)
+.claude/settings.local.json
+
 # Dependencies (none yet — static site)
 node_modules/
