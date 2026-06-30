@@ -267,15 +267,9 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .hero__media { position: absolute; inset: -14% 0; z-index: 0; will-change: transform; }
 .hero__media video {
   width: 100%; height: 100%; object-fit: contain;
-  transform: scale(0.3);     /* starts at 30% below the fold */
+  transform: scale(0.5);     /* starts at 50%; JS scales it up to 100% on scroll */
   transform-origin: center;
   will-change: transform;
-  /* grows to 100% over 2s with a pronounced ease-out once scrolling begins */
-  transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hero.video-grown .hero__media video { transform: scale(1); }
-@media (prefers-reduced-motion: reduce) {
-  .hero__media video { transform: scale(1); transition: none; }
 }
 /* Neutral bottom-only fade for text legibility — pinned to the hero, not the moving image (no hue/saturation change) */
 .hero::after {
