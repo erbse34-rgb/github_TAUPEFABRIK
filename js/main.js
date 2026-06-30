@@ -22,6 +22,7 @@
      time you've scrolled 0.4×vh the parallax has fully resolved, then holds. */
   const heroMedia = $("#hero .hero__media");
   const heroInner = $("#hero .hero__inner");
+  const heroVideo = $("#heroVideo");
   if (heroMedia && heroInner && !reduceMotion) {
     const SPAN = 0.40;       // effect resolves across the first 40% of the viewport
     const IMG_RATE = 0.12;   // image moves nearly with the page (the "motive")
@@ -36,6 +37,8 @@
       heroMedia.style.transform = `translate3d(0, ${y * IMG_RATE}px, 0)`;
       heroInner.style.transform = `translate3d(0, ${y * TXT_RATE}px, 0)`;
       heroInner.style.opacity = String(Math.max(0, 1 - p * 0.85));
+      // Video grows from 50% (at rest, top of page) to 100% across the same span
+      if (heroVideo) heroVideo.style.transform = `scale(${0.5 + p * 0.5})`;
     };
     const onScrollParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(applyParallax); } };
     window.addEventListener("scroll", onScrollParallax, { passive: true });
