@@ -20,13 +20,13 @@
   /* ---------- B · Hero parallax: text rows lag behind the image ----------
      Decent effect that plays out over the first 40% of the viewport: by the
      time you've scrolled 0.4×vh the parallax has fully resolved, then holds. */
+  const hero = $("#hero");
   const heroMedia = $("#hero .hero__media");
   const heroInner = $("#hero .hero__inner");
-  const heroVideo = $("#heroVideo");
-  if (heroMedia && heroInner && !reduceMotion) {
+  if (hero && heroMedia && heroInner && !reduceMotion) {
     const SPAN = 0.40;       // effect resolves across the first 40% of the viewport
-    const IMG_RATE = 0.12;   // image moves nearly with the page (the "motive")
-    const TXT_RATE = 0.40;   // text shifts down → scrolls noticeably slower than the image
+    const IMG_RATE = 0.08;   // image stays nearly pinned (the "motive")
+    const TXT_RATE = 0.70;   // text lags far behind the image → significant separation
     let vh = window.innerHeight;
     let pTicking = false;
     const applyParallax = () => {
@@ -37,8 +37,9 @@
       heroMedia.style.transform = `translate3d(0, ${y * IMG_RATE}px, 0)`;
       heroInner.style.transform = `translate3d(0, ${y * TXT_RATE}px, 0)`;
       heroInner.style.opacity = String(Math.max(0, 1 - p * 0.85));
-      // Video grows from 50% (at rest, top of page) to 100% across the same span
-      if (heroVideo) heroVideo.style.transform = `scale(${0.5 + p * 0.5})`;
+      // Video grows from 30% to 100% via a 2s ease-out CSS transition, kicked
+      // off the moment the user starts scrolling (toggled by .video-grown).
+      hero.classList.toggle("video-grown", window.scrollY > 0);
     };
     const onScrollParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(applyParallax); } };
     window.addEventListener("scroll", onScrollParallax, { passive: true });
