@@ -159,14 +159,17 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
 .nav__logo img { height: 26px; width: auto; }
 .nav__right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 
+/* Vertical divider between the burger icon and the logo */
+.nav__divider { flex: none; width: 1px; height: 24px; background: rgba(255,255,255,0.35); }
+
 /* Hamburger toggle (morphs to X) — visible at all sizes, opens the drawer */
 .nav__toggle {
-  display: block; width: 46px; height: 46px; border-radius: 12px;
-  border: 1px solid var(--line-strong); background: rgba(255,255,255,0.02);
+  display: block; width: 46px; height: 46px;
+  border: 0; background: none;
   position: relative; z-index: 1200; flex: none;
-  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
-.nav__toggle:hover { border-color: var(--accent); transform: scale(1.06); }
+.nav__toggle:hover { transform: scale(1.06); }
 .nav__toggle:active { transform: scale(0.95); }
 .nav__toggle span { position: absolute; left: 13px; width: 20px; height: 2px; background: var(--text); transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease); }
 .nav__toggle span:nth-child(1) { top: 18px; }
