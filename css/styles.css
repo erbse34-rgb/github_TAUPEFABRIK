@@ -159,7 +159,7 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   /* gap shrinks on scroll; equal gaps keep the divider centered the whole time */
   transition: gap 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.nav.is-scrolled .nav__left { gap: 0.25rem; }   /* distance burger↔logo shrinks ~80% */
+.nav.is-scrolled .nav__left { gap: 0.1rem; }   /* distance burger↔logo shrinks ~92% */
 .nav__logo { display: inline-flex; align-items: center; }
 /* Logo sits notably larger than the burger; scales down on scroll (1.2s ease-out) */
 .nav__logo img {
