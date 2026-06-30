@@ -17,26 +17,61 @@
   onScrollNav();
   window.addEventListener("scroll", onScrollNav, { passive: true });
 
-  /* ---------- B · Hero parallax: text rows lag behind the image ---------- */
+  /* ---------- B · Hero parallax: text rows lag behind the image ----------
+     Decent effect that plays out over the first 40% of the viewport: by the
+     time you've scrolled 0.4×vh the parallax has fully resolved, then holds. */
   const heroMedia = $("#hero .hero__media");
   const heroInner = $("#hero .hero__inner");
   if (heroMedia && heroInner && !reduceMotion) {
-    const IMG_RATE = 0.10;   // image moves nearly with the page (the "motive")
-    const TXT_RATE = 0.34;   // text shifts down → scrolls noticeably slower than the image
-    let heroH = $("#hero").offsetHeight;
+    const SPAN = 0.40;       // effect resolves across the first 40% of the viewport
+    const IMG_RATE = 0.12;   // image moves nearly with the page (the "motive")
+    const TXT_RATE = 0.40;   // text shifts down → scrolls noticeably slower than the image
+    let vh = window.innerHeight;
     let pTicking = false;
     const applyParallax = () => {
       pTicking = false;
-      const y = window.scrollY;
-      if (y > heroH) return;               // skip once the hero is out of view
+      const maxY = vh * SPAN;
+      const y = Math.min(window.scrollY, maxY);   // clamp so the effect resolves within 40% vh
+      const p = maxY ? y / maxY : 0;              // 0 → 1
       heroMedia.style.transform = `translate3d(0, ${y * IMG_RATE}px, 0)`;
       heroInner.style.transform = `translate3d(0, ${y * TXT_RATE}px, 0)`;
-      heroInner.style.opacity = String(Math.max(0, 1 - (y / heroH) * 0.85));
+      heroInner.style.opacity = String(Math.max(0, 1 - p * 0.85));
     };
     const onScrollParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(applyParallax); } };
     window.addEventListener("scroll", onScrollParallax, { passive: true });
-    window.addEventListener("resize", () => { heroH = $("#hero").offsetHeight; applyParallax(); });
+    window.addEventListener("resize", () => { vh = window.innerHeight; applyParallax(); });
     applyParallax();
+  }
+
+  /* ---------- B1 · Overview parallax: content rises significantly as the
+     section scrolls in. Progress runs from when the section's top sits at the
+     bottom of the viewport (p=0) until it has travelled through the first 70%
+     of the viewport (p=1). Heading and stats move at different rates for a
+     layered, pronounced effect. */
+  const overview = $("#overview");
+  const overviewGrid = $("#overview .overview__grid");
+  const overviewStats = $("#overview .stats");
+  if (overview && overviewGrid && !reduceMotion) {
+    const SPAN = 0.70;            // effect resolves across the first 70% of the viewport
+    const GRID_SHIFT = 160;       // px the heading/body rise (significant)
+    const STATS_SHIFT = 90;       // px the stats rise (faster → layered)
+    const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+    const easeOut = (t) => 1 - (1 - t) * (1 - t);
+    let vh = window.innerHeight;
+    let oTicking = false;
+    const applyOverview = () => {
+      oTicking = false;
+      const top = overview.getBoundingClientRect().top;
+      const range = vh * SPAN;
+      const p = easeOut(clamp01((vh - top) / range));   // 0 → 1 as it scrolls in
+      overviewGrid.style.transform = `translate3d(0, ${(1 - p) * GRID_SHIFT}px, 0)`;
+      overviewGrid.style.opacity = String(0.2 + p * 0.8);
+      if (overviewStats) overviewStats.style.transform = `translate3d(0, ${(1 - p) * STATS_SHIFT}px, 0)`;
+    };
+    const onScrollOverview = () => { if (!oTicking) { oTicking = true; requestAnimationFrame(applyOverview); } };
+    window.addEventListener("scroll", onScrollOverview, { passive: true });
+    window.addEventListener("resize", () => { vh = window.innerHeight; applyOverview(); });
+    applyOverview();
   }
 
   /* ---------- B2 · Motto section: scroll-pinned image reveal ----------
