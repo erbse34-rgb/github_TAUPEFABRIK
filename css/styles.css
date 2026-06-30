@@ -255,7 +255,9 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
    B · SECTION 010 — HERO
    ============================================================= */
 .hero {
-  position: relative; min-height: 100svh;
+  position: relative;
+  /* Scales down with the viewport height, but never grows past 900px */
+  height: 100svh; max-height: 900px;
   display: flex; align-items: flex-end;
   padding-top: var(--nav-h);
   overflow: hidden;
@@ -263,7 +265,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 /* extra top/bottom headroom so the parallax shift never exposes an edge */
 .hero__media { position: absolute; inset: -14% 0; z-index: 0; will-change: transform; }
 .hero__media video {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: contain;
 }
 /* Neutral bottom-only fade for text legibility — pinned to the hero, not the moving image (no hue/saturation change) */
 .hero::after {
