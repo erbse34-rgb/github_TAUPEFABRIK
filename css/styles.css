@@ -154,14 +154,19 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   border-bottom-color: var(--line);
 }
 .nav__inner { display: flex; align-items: center; gap: 1rem; width: 100%; }
-.nav__left { display: flex; align-items: center; gap: 1.25rem; }
+.nav__left {
+  display: flex; align-items: center; gap: 1.25rem;
+  /* gap shrinks on scroll; equal gaps keep the divider centered the whole time */
+  transition: gap 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav.is-scrolled .nav__left { gap: 0.25rem; }   /* distance burger↔logo shrinks ~80% */
 .nav__logo { display: inline-flex; align-items: center; }
 /* Logo sits notably larger than the burger; scales down on scroll (1.2s ease-out) */
 .nav__logo img {
   height: 54px; width: auto; transform-origin: left center;   /* default = 160% of base */
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.nav.is-scrolled .nav__logo img { transform: scale(0.5); }   /* scroll scales it down by 50% */
+.nav.is-scrolled .nav__logo img { transform: scale(0.6); }   /* scroll shrinks it, then enlarged ~120% (0.5→0.6) */
 .nav__right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 
 /* Vertical divider between the burger icon and the logo */
