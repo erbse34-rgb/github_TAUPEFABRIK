@@ -154,12 +154,7 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   border-bottom-color: var(--line);
 }
 .nav__inner { display: flex; align-items: center; gap: 1rem; width: 100%; }
-.nav__left {
-  display: flex; align-items: center; gap: 1.25rem;
-  /* gap shrinks on scroll; equal gaps keep the divider centered the whole time */
-  transition: gap 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.nav.is-scrolled .nav__left { gap: 0.1rem; }   /* distance burger↔logo shrinks ~92% */
+.nav__left { display: flex; align-items: center; }
 .nav__logo { display: inline-flex; align-items: center; }
 /* Logo sits notably larger than the burger; scales down on scroll (1.2s ease-out) */
 .nav__logo img {
@@ -169,8 +164,17 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
 .nav.is-scrolled .nav__logo img { transform: scale(0.6); }   /* scroll shrinks it, then enlarged ~120% (0.5→0.6) */
 .nav__right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 
-/* Vertical divider between the burger icon and the logo */
-.nav__divider { flex: none; width: 1px; height: 30px; background: rgba(255,255,255,0.35); }
+/* Vertical divider between the burger icon and the logo.
+   Independent left/right margins control each gap; they animate on scroll. */
+.nav__divider {
+  flex: none; width: 1px; height: 30px; background: rgba(255,255,255,0.35);
+  margin-left: 1.25rem; margin-right: 1.25rem;   /* default: equal gaps */
+  transition: margin 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav.is-scrolled .nav__divider {
+  margin-left: 0.6rem;    /* burger ↔ line: moderate */
+  margin-right: 1.1rem;   /* line ↔ logo: wider */
+}
 
 /* Hamburger toggle (morphs to X) — visible at all sizes, opens the drawer */
 .nav__toggle {
