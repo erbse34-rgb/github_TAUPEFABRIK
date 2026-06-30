@@ -39,6 +39,31 @@
     applyParallax();
   }
 
+  /* ---------- B2 · Motto section: scroll-pinned image fade ----------
+     Pin track = 400px (CSS). Progress p = how far scrolled into the section.
+       p 0 → 400 : pinned. HERO_desktop_10 fades 100% → 0% transparency.
+       p 400 → 1000 : section scrolls away AND HERO_desktop_20 fades 100% → 0%.
+     HERO_desktop_05 stays the visible base; HERO_desktop_15 stays hidden. */
+  const motto = $("#motto");
+  if (motto && !reduceMotion) {
+    const img10 = $("#mottoImg10");
+    const img20 = $("#mottoImg20");
+    const PIN = 400;      // px of pinned scroll while img10 fades in
+    const SCROLL = 600;   // px over which the section scrolls + img20 fades in
+    const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+    let mTicking = false;
+    const applyMotto = () => {
+      mTicking = false;
+      const p = window.scrollY - motto.offsetTop;
+      img10.style.opacity = String(clamp01(p / PIN));
+      img20.style.opacity = String(clamp01((p - PIN) / SCROLL));
+    };
+    const onScrollMotto = () => { if (!mTicking) { mTicking = true; requestAnimationFrame(applyMotto); } };
+    window.addEventListener("scroll", onScrollMotto, { passive: true });
+    window.addEventListener("resize", applyMotto);
+    applyMotto();
+  }
+
   /* ---------- A · Slide-in drawer menu (ref: animated-menu) ---------- */
   const toggle = $("#navToggle");
   const drawer = $("#navDrawer");
