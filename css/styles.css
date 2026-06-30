@@ -301,7 +301,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .sound-fallback svg { width: 22px; height: 22px; }
 
 /* =============================================================
-   B2 · SECTION 005 — MOTTOSECTION (scroll-pinned image fade)
+   A2 · SECTION 005 — MOTTOSECTION (scroll-pinned image fade)
    The section is one viewport tall + a 400px pin track. The inner
    stage stays pinned (sticky) for the first 400px of scrolling, then
    releases and scrolls away over the next 600px. Image opacities are
@@ -315,9 +315,11 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 }
 .motto__stage { position: absolute; inset: 0; }
 .motto__img {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);   /* horizontal + vertical center, natural 100% scale */
-  max-width: none;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  /* fit to the viewport by max width OR max height, keeping aspect ratio, centered */
+  object-fit: contain;
+  object-position: center;
 }
 #mottoImg05 { z-index: 1; opacity: 1; }   /* base layer — always visible */
 #mottoImg10 { z-index: 2; opacity: 0; }
