@@ -39,8 +39,9 @@ Website_SoS27/
 │  ├─ HERO_desktop_10.jpg            │ motto-section stack
 │  ├─ HERO_desktop_15.jpg            │ (each 2289 × 1321)
 │  ├─ HERO_desktop_20.jpg            ┘
+│  ├─ logo_osapiens_horizontal_halfwhite.svg   # brand logo (nav + footer)
 │  └─ footer_1200x1600_desktop.jpg
-├─ assets/                    # logos, placeholder SVGs, partner marks
+├─ assets/                    # placeholder SVGs, partner marks (older logo-osapiens.svg now unused)
 ├─ CLAUDE.md
 └─ Website_SoS27_Master.md    # this document
 ```
@@ -88,8 +89,11 @@ black (`#000`) stage that crossfades a stack of four images while the visitor sc
 |-----------------------|:-------:|--------------------------|
 | `HERO_desktop_05.jpg` | 1 (low) | Opaque — the visible base layer |
 | `HERO_desktop_10.jpg` | 2       | Transparent (hidden)     |
-| `HERO_desktop_15.jpg` | 3       | Transparent (stays hidden) |
+| `HERO_desktop_15.jpg` | 3       | Transparent (hidden)     |
 | `HERO_desktop_20.jpg` | 4 (high)| Transparent (hidden)     |
+
+Higher layers each fade from transparent → opaque on scroll, so the images are
+revealed **in sequence** (05 → 10 → 15 → 20) on top of one another.
 
 ### Scroll behavior
 
@@ -99,11 +103,13 @@ scroll position. Let `p` = pixels scrolled into the section.
 
 | Scroll range (`p`) | Section            | Image action |
 |--------------------|--------------------|--------------|
-| `0 → 400 px`       | Pinned (does not move) | `HERO_desktop_10.jpg` fades from transparent to fully opaque (100 px + 300 px) |
-| `400 → 1000 px`    | Starts to scroll away | `HERO_desktop_20.jpg` fades from transparent to fully opaque over 600 px |
+| `0 → 100 px`       | Pinned (does not move) | `HERO_desktop_10.jpg` fades from transparent to fully opaque |
+| `100 → 400 px`     | Pinned (does not move) | `HERO_desktop_15.jpg` fades from transparent to fully opaque |
+| `400 → 1000 px`    | Eases into scrolling away | `HERO_desktop_20.jpg` fades from transparent to fully opaque over 600 px (ease-in curve, `t³`) |
 
-`HERO_desktop_05.jpg` remains the visible base throughout; `HERO_desktop_15.jpg`
-remains in the stack but stays hidden.
+`HERO_desktop_05.jpg` remains the visible base throughout. The scroll-away in the
+final phase is the native sticky release (smooth, not scroll-jacked); the ease-in is
+applied to `HERO_desktop_20.jpg`'s fade.
 
 ### Reduced motion
 Under `prefers-reduced-motion: reduce`, the pin track collapses to `100vh` and the
@@ -112,7 +118,46 @@ scroll-driven fade is disabled — only the base image (`05`) is shown.
 ### Where it lives in code
 - **HTML:** `index.html` — `<section class="motto" id="motto">` (first child of `<main>`)
 - **CSS:** `css/styles.css` — block headed `A2 · SECTION 005 — MOTTOSECTION`
-- **JS:** `js/main.js` — block headed `B2 · Motto section: scroll-pinned image fade`
+- **JS:** `js/main.js` — block headed `B2 · Motto section: scroll-pinned image reveal`
+
+---
+
+## 4b. SECTION 005 — Navigation (detailed)
+
+The fixed header (`#nav`) holds, left to right: a **burger menu icon**, a thin
+**vertical divider line**, and the **osapiens logo**. The right side is intentionally
+empty (no CTA button).
+
+### Brand logo
+- Both the nav and the footer use **`img/logo_osapiens_horizontal_halfwhite.svg`**
+  (horizontal lockup: spiral icon + "osapiens" wordmark). This replaced the older
+  `assets/logo-osapiens.svg`.
+- Nav default height: **54 px** (the larger, "160%" default size).
+- Footer height: **56 px** ("200%" size).
+
+### Burger icon + divider
+- The burger is **three lines only** — the previous rounded-square border/background was
+  removed; just a transparent 46 px hit-area with a hover/active scale.
+- A 1 px × 30 px **vertical divider** (`.nav__divider`, `rgba(255,255,255,0.35)`) sits
+  between the burger and the logo. Its left/right **margins** (not a flex `gap`) set the
+  two gaps independently so they can differ.
+
+### Scroll animation (driven by `.nav.is-scrolled`)
+All three animate together over **1.2 s, `cubic-bezier(0.22, 1, 0.36, 1)`** (ease-out):
+
+| Element        | Default        | Scrolled (after animation) |
+|----------------|----------------|----------------------------|
+| Logo           | `54px` (scale 1) | `transform: scale(0.6)` — shrinks via `transform-origin: left center` (left edge pinned) |
+| Burger ↔ line gap | `1.25rem`   | `0.6rem` (moderate)        |
+| Line ↔ logo gap   | `1.25rem`   | `1.1rem` (wider)           |
+
+Because the logo scales from its **left edge**, the divider-to-logo spacing stays
+accurate during the scale.
+
+### Where it lives in code
+- **HTML:** `index.html` — `<header class="nav" id="nav">` (burger, `.nav__divider`, `.nav__logo`)
+- **CSS:** `css/styles.css` — `.nav*` rules (`.nav__left`, `.nav__divider`, `.nav__toggle`, `.nav__logo`)
+- **JS:** `js/main.js` — block headed `A · Nav: solid on scroll`
 
 ---
 
@@ -121,7 +166,9 @@ scroll-driven fade is disabled — only the base image (`05`) is shown.
 All logic runs inside a single strict-mode IIFE and is gated by two feature checks:
 `reduceMotion` (`prefers-reduced-motion`) and `isTouch` (coarse pointer / no hover).
 
-- **Nav** — header turns solid after scrolling 24 px.
+- **Nav** — header turns solid after scrolling 24 px (`.nav.is-scrolled`, toggled at
+  `scrollY > 24`). This same state also drives the scroll animation of the nav logo and
+  divider (see §4b).
 - **Hero parallax** — background image and text rows scroll at different rates; text
   fades as the hero leaves the viewport.
 - **Slide-in drawer menu** — accessible dialog with focus trap, Escape to close,
