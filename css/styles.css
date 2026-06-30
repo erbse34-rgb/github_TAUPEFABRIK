@@ -301,11 +301,12 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .sound-fallback svg { width: 22px; height: 22px; }
 
 /* =============================================================
-   A2 · SECTION 005 — MOTTOSECTION (scroll-pinned image fade)
+   A2 · SECTION 005 — MOTTOSECTION (scroll-pinned image reveal)
    The section is one viewport tall + a 400px pin track. The inner
-   stage stays pinned (sticky) for the first 400px of scrolling, then
-   releases and scrolls away over the next 600px. Image opacities are
-   driven by JS in lockstep with scroll position.
+   stage stays pinned (sticky) for the first 400px of scrolling
+   (100px reveals img10, the next 300px reveals img15), then releases
+   and eases into scrolling away over the next 600px while img20 is
+   revealed. Image opacities are driven by JS in lockstep with scroll.
    ============================================================= */
 .motto { position: relative; background: #000; height: calc(100vh + 400px); }
 .motto__sticky {

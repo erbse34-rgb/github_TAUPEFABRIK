@@ -39,24 +39,34 @@
     applyParallax();
   }
 
-  /* ---------- B2 · Motto section: scroll-pinned image fade ----------
+  /* ---------- B2 · Motto section: scroll-pinned image reveal ----------
      Pin track = 400px (CSS). Progress p = how far scrolled into the section.
-       p 0 → 400 : pinned. HERO_desktop_10 fades 100% → 0% transparency.
-       p 400 → 1000 : section scrolls away AND HERO_desktop_20 fades 100% → 0%.
-     HERO_desktop_05 stays the visible base; HERO_desktop_15 stays hidden. */
+     Images stack by z-index (05 base, then 10/15/20). Each higher layer
+     starts fully transparent and fades to opaque, revealing it on top.
+       p   0 →  100 : pinned. HERO_desktop_10 transparency 100% → 0%.
+       p 100 →  400 : pinned. HERO_desktop_15 transparency 100% → 0%.
+       p 400 → 1000 : section eases into scrolling away AND
+                      HERO_desktop_20 transparency 100% → 0% (ease-in).
+     HERO_desktop_05 stays the visible base throughout. */
   const motto = $("#motto");
   if (motto && !reduceMotion) {
     const img10 = $("#mottoImg10");
+    const img15 = $("#mottoImg15");
     const img20 = $("#mottoImg20");
-    const PIN = 400;      // px of pinned scroll while img10 fades in
-    const SCROLL = 600;   // px over which the section scrolls + img20 fades in
+    const FADE10 = 100;        // px to reveal img10
+    const FADE15 = 300;        // px to reveal img15 (starts at p=100)
+    const FADE20 = 600;        // px to reveal img20 (starts at p=400, with scroll)
+    const START15 = FADE10;            // 100
+    const START20 = FADE10 + FADE15;   // 400 — also the end of the pin track
     const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+    const easeIn = (t) => t * t * t;   // decent ease-in for the scroll-away fade
     let mTicking = false;
     const applyMotto = () => {
       mTicking = false;
       const p = window.scrollY - motto.offsetTop;
-      img10.style.opacity = String(clamp01(p / PIN));
-      img20.style.opacity = String(clamp01((p - PIN) / SCROLL));
+      img10.style.opacity = String(clamp01(p / FADE10));
+      img15.style.opacity = String(clamp01((p - START15) / FADE15));
+      img20.style.opacity = String(easeIn(clamp01((p - START20) / FADE20)));
     };
     const onScrollMotto = () => { if (!mTicking) { mTicking = true; requestAnimationFrame(applyMotto); } };
     window.addEventListener("scroll", onScrollMotto, { passive: true });
