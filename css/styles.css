@@ -154,13 +154,18 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   border-bottom-color: var(--line);
 }
 .nav__inner { display: flex; align-items: center; gap: 1rem; width: 100%; }
-.nav__left { display: flex; align-items: center; gap: 0.9rem; }
+.nav__left { display: flex; align-items: center; gap: 1.25rem; }
 .nav__logo { display: inline-flex; align-items: center; }
-.nav__logo img { height: 26px; width: auto; }
+/* Logo sits notably larger than the burger; scales down on scroll (1.2s ease-out) */
+.nav__logo img {
+  height: 34px; width: auto; transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav.is-scrolled .nav__logo img { transform: scale(0.76); }
 .nav__right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 
 /* Vertical divider between the burger icon and the logo */
-.nav__divider { flex: none; width: 1px; height: 24px; background: rgba(255,255,255,0.35); }
+.nav__divider { flex: none; width: 1px; height: 30px; background: rgba(255,255,255,0.35); }
 
 /* Hamburger toggle (morphs to X) — visible at all sizes, opens the drawer */
 .nav__toggle {
@@ -171,7 +176,7 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
 }
 .nav__toggle:hover { transform: scale(1.06); }
 .nav__toggle:active { transform: scale(0.95); }
-.nav__toggle span { position: absolute; left: 13px; width: 20px; height: 2px; background: var(--text); transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease); }
+.nav__toggle span { position: absolute; left: 11px; width: 24px; height: 2px; background: var(--text); transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease); }
 .nav__toggle span:nth-child(1) { top: 18px; }
 .nav__toggle span:nth-child(2) { top: 24px; }
 .nav__toggle span:nth-child(3) { top: 30px; }
