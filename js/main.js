@@ -176,19 +176,22 @@
   /* ---------- B · Hero sound-toggle cursor (signature) ---------- */
   const hero = $("#hero");
   const cursor = $("#soundCursor");
-  const cursorLabel = $("#soundCursorLabel");
+  const cursorIcon = $("#soundCursorIcon");
   const fallback = $("#soundFallback");
+  const fallbackIcon = $("#soundFallbackIcon");
   const video = $("#heroVideo");
+  const SOUND_ON_ICON = "img/navigation%20---%20CTA%20--%20Sound%20on.svg";
+  const SOUND_OFF_ICON = "img/navigation%20---%20CTA%20--%20Sound%20off.svg";
   let soundOn = false;
 
   const applySound = () => {
     if (video) video.muted = !soundOn;
     if (video && soundOn && video.paused) video.play().catch(() => {});
     cursor.classList.toggle("is-on", soundOn);
-    if (cursorLabel) cursorLabel.textContent = soundOn ? "Sound on" : "Sound off";
+    const icon = soundOn ? SOUND_OFF_ICON : SOUND_ON_ICON;
+    if (cursorIcon) cursorIcon.src = icon;
+    if (fallbackIcon) fallbackIcon.src = icon;
     fallback.setAttribute("aria-pressed", String(soundOn));
-    fallback.style.borderColor = soundOn ? "var(--accent)" : "";
-    fallback.style.color = soundOn ? "var(--accent)" : "";
   };
   const toggleSound = () => { soundOn = !soundOn; applySound(); };
 
