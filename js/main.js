@@ -297,6 +297,8 @@
   /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
   const COUNT_WEIGHT_FROM = 300;
   const COUNT_WEIGHT_TO = 700;
+  const COUNT_TRACKING_FROM = -1;   // %
+  const COUNT_TRACKING_TO = 4;      // %
   $$(".yearfacts__row").forEach((row) => {
     const numEl = $(".yearfacts__count-num", row);
     if (!numEl) return;
@@ -304,6 +306,7 @@
     if (reduceMotion) {
       numEl.textContent = target;
       numEl.style.fontWeight = COUNT_WEIGHT_TO;
+      numEl.style.letterSpacing = `${COUNT_TRACKING_TO / 100}em`;
       return;
     }
 
@@ -319,6 +322,8 @@
         const eased = ease(t);
         numEl.textContent = Math.round(target * eased);
         numEl.style.fontWeight = Math.round(COUNT_WEIGHT_FROM + (COUNT_WEIGHT_TO - COUNT_WEIGHT_FROM) * eased);
+        const tracking = COUNT_TRACKING_FROM + (COUNT_TRACKING_TO - COUNT_TRACKING_FROM) * eased;
+        numEl.style.letterSpacing = `${tracking / 100}em`;
         if (t < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
