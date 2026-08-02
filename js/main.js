@@ -301,8 +301,8 @@
     const target = parseInt(numEl.dataset.countTarget, 10) || 0;
     if (reduceMotion) { numEl.textContent = target; return; }
 
-    const DURATION = 900;
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const DURATION = 1100;
+    const ease = (t) => 1 - Math.pow(1 - t, 5); // quick out of the gate, decent ease-out tail
     let frame = null;
 
     const animate = () => {
