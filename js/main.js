@@ -295,7 +295,7 @@
   }
 
   /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
-  const COUNT_WEIGHT_FROM = 100;
+  const COUNT_WEIGHT_FROM = 300;
   const COUNT_WEIGHT_TO = 700;
   $$(".yearfacts__row").forEach((row) => {
     const numEl = $(".yearfacts__count-num", row);
