@@ -432,7 +432,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .yearfacts__row:hover .yearfacts__count,
 .yearfacts__row:focus-within .yearfacts__count { opacity: 1; }
 .yearfacts__count-sep { font-weight: 300; margin-right: 0.4em; }
-.yearfacts__count-num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.yearfacts__count-num { font-weight: 100; font-variant-numeric: tabular-nums; }
 
 /* =============================================================
    C · SECTION 020 — OVERVIEW

@@ -295,11 +295,17 @@
   }
 
   /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
+  const COUNT_WEIGHT_FROM = 100;
+  const COUNT_WEIGHT_TO = 700;
   $$(".yearfacts__row").forEach((row) => {
     const numEl = $(".yearfacts__count-num", row);
     if (!numEl) return;
     const target = parseInt(numEl.dataset.countTarget, 10) || 0;
-    if (reduceMotion) { numEl.textContent = target; return; }
+    if (reduceMotion) {
+      numEl.textContent = target;
+      numEl.style.fontWeight = COUNT_WEIGHT_TO;
+      return;
+    }
 
     const DURATION = 1100;
     const ease = (t) => 1 - Math.pow(1 - t, 5); // quick out of the gate, decent ease-out tail
@@ -310,7 +316,9 @@
       const start = performance.now();
       const step = (now) => {
         const t = Math.min((now - start) / DURATION, 1);
-        numEl.textContent = Math.round(target * ease(t));
+        const eased = ease(t);
+        numEl.textContent = Math.round(target * eased);
+        numEl.style.fontWeight = Math.round(COUNT_WEIGHT_FROM + (COUNT_WEIGHT_TO - COUNT_WEIGHT_FROM) * eased);
         if (t < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
