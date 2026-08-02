@@ -297,8 +297,8 @@
   /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
   const COUNT_WEIGHT_FROM = 300;
   const COUNT_WEIGHT_TO = 700;
-  const COUNT_TRACKING_FROM = -1;   // %
-  const COUNT_TRACKING_TO = 4;      // %
+  const COUNT_TRACKING_FROM = -12;  // %
+  const COUNT_TRACKING_TO = 32;     // %
   $$(".yearfacts__row").forEach((row) => {
     const numEl = $(".yearfacts__count-num", row);
     if (!numEl) return;
