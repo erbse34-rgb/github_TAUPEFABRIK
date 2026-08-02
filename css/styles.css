@@ -19,6 +19,7 @@
 
   --facts-accent: #00b3be;              /* cyan — Section 008 only */
   --facts-row-bg: rgba(0, 179, 190, 0.08);
+  --facts-row-bg-hover: #7ad4d9;         /* solid fill from Figma "Hover" variant */
   --facts-kicker: #a7a7a7;
 
   --text: #f5f5f3;
@@ -389,8 +390,19 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   padding: clamp(1.1rem, 2.6vw, 2rem);
   background: var(--facts-row-bg);
   border-radius: var(--radius-sm);
+  transition: background-color var(--t-med) var(--ease);
 }
-.yearfacts__icon { width: clamp(1.4rem, 2vw, 2rem); height: clamp(1.4rem, 2vw, 2rem); color: var(--facts-accent); flex: none; }
+.yearfacts__row:hover,
+.yearfacts__row:focus-within {
+  background: var(--facts-row-bg-hover);
+}
+.yearfacts__icon {
+  width: clamp(1.4rem, 2vw, 2rem); height: clamp(1.4rem, 2vw, 2rem);
+  color: var(--facts-accent); flex: none;
+  transition: color var(--t-med) var(--ease);
+}
+.yearfacts__row:hover .yearfacts__icon,
+.yearfacts__row:focus-within .yearfacts__icon { color: #fff; }
 .yearfacts__label {
   font-family: var(--ff-display);
   font-weight: 600;
@@ -398,7 +410,23 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   color: var(--facts-accent);
   text-transform: uppercase;
   line-height: 1.1;
+  transition: color var(--t-med) var(--ease);
 }
+.yearfacts__row:hover .yearfacts__label,
+.yearfacts__row:focus-within .yearfacts__label { color: #fff; }
+
+.yearfacts__count {
+  font-family: var(--ff-display);
+  font-size: clamp(1.35rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+}
+.yearfacts__row:hover .yearfacts__count,
+.yearfacts__row:focus-within .yearfacts__count { opacity: 1; }
+.yearfacts__count-sep { font-weight: 300; margin-right: 0.4em; }
+.yearfacts__count-num { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* =============================================================
    C · SECTION 020 — OVERVIEW

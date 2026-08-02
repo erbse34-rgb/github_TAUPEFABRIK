@@ -294,6 +294,32 @@
     }
   }
 
+  /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
+  $$(".yearfacts__row").forEach((row) => {
+    const numEl = $(".yearfacts__count-num", row);
+    if (!numEl) return;
+    const target = parseInt(numEl.dataset.countTarget, 10) || 0;
+    if (reduceMotion) { numEl.textContent = target; return; }
+
+    const DURATION = 900;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    let frame = null;
+
+    const animate = () => {
+      cancelAnimationFrame(frame);
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min((now - start) / DURATION, 1);
+        numEl.textContent = Math.round(target * ease(t));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    row.addEventListener("mouseenter", animate);
+    row.addEventListener("focus", animate);
+  });
+
   /* ---------- K · Footer image slide-in ---------- */
   const footerImage = $("#footerImage");
   if (footerImage && !reduceMotion) {
