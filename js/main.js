@@ -297,8 +297,10 @@
   /* ---------- J2 · Year's facts: count-up on hover (Section 008) ---------- */
   const COUNT_WEIGHT_FROM = 300;
   const COUNT_WEIGHT_TO = 700;
-  const COUNT_TRACKING_FROM = -12;  // %
-  const COUNT_TRACKING_TO = 32;     // %
+  const COUNT_TRACKING_FROM = -12;  // % — start
+  const COUNT_TRACKING_MID = 20;    // % — reached at COUNT_TRACKING_MID_AT
+  const COUNT_TRACKING_TO = 10;     // % — end
+  const COUNT_TRACKING_MID_AT = 0.6; // 60% through the animation
   $$(".yearfacts__row").forEach((row) => {
     const numEl = $(".yearfacts__count-num", row);
     if (!numEl) return;
@@ -312,6 +314,15 @@
 
     const DURATION = 1100;
     const ease = (t) => 1 - Math.pow(1 - t, 5); // quick out of the gate, decent ease-out tail
+    const easeSoft = (t) => 1 - Math.pow(1 - t, 8); // gentler landing — slows down more at the very end
+    const trackingAt = (t) => {
+      if (t < COUNT_TRACKING_MID_AT) {
+        const segT = t / COUNT_TRACKING_MID_AT;
+        return COUNT_TRACKING_FROM + (COUNT_TRACKING_MID - COUNT_TRACKING_FROM) * ease(segT);
+      }
+      const segT = (t - COUNT_TRACKING_MID_AT) / (1 - COUNT_TRACKING_MID_AT);
+      return COUNT_TRACKING_MID + (COUNT_TRACKING_TO - COUNT_TRACKING_MID) * easeSoft(segT);
+    };
     let frame = null;
 
     const animate = () => {
@@ -322,8 +333,7 @@
         const eased = ease(t);
         numEl.textContent = Math.round(target * eased);
         numEl.style.fontWeight = Math.round(COUNT_WEIGHT_FROM + (COUNT_WEIGHT_TO - COUNT_WEIGHT_FROM) * eased);
-        const tracking = COUNT_TRACKING_FROM + (COUNT_TRACKING_TO - COUNT_TRACKING_FROM) * eased;
-        numEl.style.letterSpacing = `${tracking / 100}em`;
+        numEl.style.letterSpacing = `${trackingAt(t) / 100}em`;
         if (t < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
