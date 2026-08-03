@@ -306,7 +306,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .hero.cursor-active { cursor: none; }
 .sound-cursor {
   position: fixed; top: 0; left: 0; z-index: 50;
-  width: 96px; height: 96px; border-radius: 50%;
+  width: 154px; height: 154px; border-radius: 50%;
   display: grid; place-items: center; text-align: center;
   transform: translate(-50%, -50%) scale(0.6); opacity: 0;
   transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
@@ -318,7 +318,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 /* Touch / reduced-motion fallback mute button */
 .sound-fallback {
   position: absolute; right: var(--gutter); bottom: clamp(2.5rem,6vh,5rem); z-index: 3;
-  width: 64px; height: 64px; border-radius: 50%;
+  width: 102px; height: 102px; border-radius: 50%;
   display: none; place-items: center;
 }
 .sound-fallback img { width: 100%; height: 100%; object-fit: contain; }
