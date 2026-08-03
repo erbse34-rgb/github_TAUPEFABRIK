@@ -6,7 +6,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #1f1f1f;
+  --bg: #000000;
   --surface: #262626;
   --surface-2: #2e2e2e;
   --line: #3a3a3a;
@@ -334,7 +334,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
    ============================================================= */
 .motto { position: relative; background: #000; height: calc(100vh + 1650px); }
 @media (min-width: 1025px) {
-  .motto { margin-bottom: 400px; }   /* desktop only — tablet/mobile margins to follow */
+  .motto { margin-bottom: 150px; }   /* desktop only — tablet/mobile margins to follow */
 }
 .motto__sticky {
   position: sticky; top: 0;
