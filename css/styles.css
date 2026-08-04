@@ -447,7 +447,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .yearfacts__row.is-cursor-hidden * { cursor: none; }
 .facts-cursor {
   position: fixed; top: 0; left: 0; z-index: 60;
-  width: 420px;
+  width: 840px;
   opacity: 0; pointer-events: none;
   transform: translate(0, -100%);   /* image's left-bottom edge sits at the cursor position */
 }
