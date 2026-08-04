@@ -135,7 +135,7 @@
        Speed ramps from MIN_FACTOR up to normal (ease-in curve) as the zone
        completes. Touch devices keep native momentum scrolling. */
     if (!isTouch) {
-      const SLOW_ZONE = 900;      // px of scroll distance the deceleration spans
+      const SLOW_ZONE = 200;      // px of scroll distance the deceleration spans
       const MIN_FACTOR = 0.16;    // scroll speed multiplier at the start of the zone
       const easeIn = (t) => t * t;
       let virtualY = window.scrollY;
