@@ -158,11 +158,7 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   position: fixed; inset: 0 0 auto 0; z-index: 1000;
   height: var(--nav-h);
   display: flex; align-items: center;
-  transition: background var(--t-med) var(--ease), border-color var(--t-med) var(--ease), backdrop-filter var(--t-med) var(--ease);
-  border-bottom: 1px solid transparent;
-}
-.nav.is-scrolled {
-  border-bottom-color: var(--line);
+  transition: background var(--t-med) var(--ease), backdrop-filter var(--t-med) var(--ease);
 }
 .nav__inner { display: flex; align-items: center; gap: 1rem; width: 100%; }
 .nav__left { display: flex; align-items: center; }
