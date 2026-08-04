@@ -19,7 +19,7 @@
 
   --facts-accent: #00b3be;              /* cyan — Section 008 only */
   --facts-row-bg: rgba(0, 179, 190, 0.08);
-  --facts-row-bg-hover: rgba(0, 179, 190, 0.5);
+  --facts-row-bg-hover: rgba(0, 179, 190, 0.24);
   --facts-kicker: #a7a7a7;
 
   --text: #f5f5f3;
