@@ -338,7 +338,8 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
    tablet/mobile frame was provided.
    ============================================================= */
 .intro {
-  position: relative;
+  position: sticky;
+  top: 0;
   background: linear-gradient(180deg, var(--intro-navy) 0%, var(--bg) 100%);
   display: flex;
   flex-direction: column;
@@ -349,14 +350,21 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   padding-block: clamp(2.5rem, 5.86vw, 7.03rem);
   padding-inline: var(--gutter);
 }
-.intro__logo { flex: none; }
-.intro__logo video {
-  display: block;
+.intro__logo {
+  flex: none;
   width: clamp(7.4rem, 12.5vw, 240px);
   aspect-ratio: 1 / 1;
-  height: auto;
   border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 3em;   /* extra distance to the wordmark, on top of the flex gap */
+}
+.intro__logo video {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  /* native footage is 240×240; scale(240/216) crops an extra 12px off each edge */
+  transform: scale(1.11111);
 }
 .intro__wordmark { flex: none; width: 100%; display: flex; justify-content: center; }
 .intro__wordmark img {
