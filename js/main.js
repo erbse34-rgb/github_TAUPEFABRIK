@@ -258,27 +258,36 @@
   }
   applySound();
 
-  /* ---------- A4 · Facts section: custom cursor over "Companies" row ----------
-     Desktop only. While the pointer is over the row, the native cursor is
-     hidden and a replacement image is attached to the pointer with its
-     left-bottom edge at the original cursor position; it follows the pointer
-     until mouseleave, which restores the native cursor. */
-  const factsCursor = $("#factsCursor");
-  const companiesRow = $('[data-cursor-swap="companies"]');
-  if (factsCursor && companiesRow && !isTouch) {
-    const moveFactsCursor = (e) => {
-      factsCursor.style.left = e.clientX + "px";
-      factsCursor.style.top = e.clientY + "px";
-    };
-    companiesRow.addEventListener("mouseenter", (e) => {
-      companiesRow.classList.add("is-cursor-hidden");
-      factsCursor.classList.add("is-visible");
-      moveFactsCursor(e);
-    });
-    companiesRow.addEventListener("mousemove", moveFactsCursor);
-    companiesRow.addEventListener("mouseleave", () => {
-      companiesRow.classList.remove("is-cursor-hidden");
-      factsCursor.classList.remove("is-visible");
+  /* ---------- A4 · Facts section: custom cursor per row ----------
+     Desktop only. While the pointer is over a row, the native cursor is
+     hidden and that row's replacement image is attached to the pointer with
+     its left-bottom edge at the original cursor position; it follows the
+     pointer until mouseleave, which restores the native cursor. */
+  if (!isTouch) {
+    const FACTS_CURSORS = [
+      { row: "companies", cursor: "#factsCursor" },
+      { row: "speakers", cursor: "#factsCursorB" },
+      { row: "visitors", cursor: "#factsCursorC" },
+      { row: "tracks", cursor: "#factsCursorD" },
+    ];
+    FACTS_CURSORS.forEach(({ row, cursor }) => {
+      const rowEl = $(`[data-cursor-swap="${row}"]`);
+      const cursorEl = $(cursor);
+      if (!rowEl || !cursorEl) return;
+      const moveFactsCursor = (e) => {
+        cursorEl.style.left = e.clientX + "px";
+        cursorEl.style.top = e.clientY + "px";
+      };
+      rowEl.addEventListener("mouseenter", (e) => {
+        rowEl.classList.add("is-cursor-hidden");
+        cursorEl.classList.add("is-visible");
+        moveFactsCursor(e);
+      });
+      rowEl.addEventListener("mousemove", moveFactsCursor);
+      rowEl.addEventListener("mouseleave", () => {
+        rowEl.classList.remove("is-cursor-hidden");
+        cursorEl.classList.remove("is-visible");
+      });
     });
   }
 

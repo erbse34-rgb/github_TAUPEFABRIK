@@ -447,12 +447,17 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .yearfacts__row.is-cursor-hidden * { cursor: none; }
 .facts-cursor {
   position: fixed; top: 0; left: 0; z-index: 60;
-  width: 840px;
   opacity: 0; pointer-events: none;
   transform: translate(0, -100%);   /* image's left-bottom edge sits at the cursor position */
 }
 .facts-cursor.is-visible { opacity: 1; }
 .facts-cursor img { width: 100%; height: auto; display: block; }
+/* Widths scaled from each source image's native resolution at a shared
+   0.35 px-per-source-px rate (image-A: 2400px wide → 840px displayed). */
+.facts-cursor--a { width: 840px; }   /* source 2400×1400 */
+.facts-cursor--b { width: 595px; }   /* source 1700×2200 */
+.facts-cursor--c { width: 1141px; } /* source 3260×2249 */
+.facts-cursor--d { width: 595px; }  /* source 1700×2600 */
 
 /* =============================================================
    C · SECTION 020 — OVERVIEW
