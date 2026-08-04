@@ -127,6 +127,32 @@
     window.addEventListener("scroll", onScrollMotto, { passive: true });
     window.addEventListener("resize", applyMotto);
     applyMotto();
+
+    /* Ease-in handoff: once img30 finishes revealing (p 1250, just before the
+       pinned hold), damp forward wheel/trackpad scrolling across a short zone
+       so the facts section below eases into focus at a slowed-down speed
+       instead of snapping to full scroll speed the instant the pin releases.
+       Speed ramps from MIN_FACTOR up to normal (ease-in curve) as the zone
+       completes. Touch devices keep native momentum scrolling. */
+    if (!isTouch) {
+      const SLOW_ZONE = 900;      // px of scroll distance the deceleration spans
+      const MIN_FACTOR = 0.16;    // scroll speed multiplier at the start of the zone
+      const easeIn = (t) => t * t;
+      let virtualY = window.scrollY;
+      let wRaf = null;
+      const settleWheel = () => { window.scrollTo(0, virtualY); wRaf = null; };
+      window.addEventListener("wheel", (e) => {
+        virtualY = window.scrollY;
+        const zoneStart = motto.offsetTop + START30 + FADE30;
+        const zoneEnd = zoneStart + SLOW_ZONE;
+        if (e.deltaY <= 0 || virtualY < zoneStart || virtualY >= zoneEnd) return;
+        const t = (virtualY - zoneStart) / SLOW_ZONE;
+        const factor = MIN_FACTOR + (1 - MIN_FACTOR) * easeIn(t);
+        e.preventDefault();
+        virtualY = Math.min(zoneEnd, virtualY + e.deltaY * factor);
+        if (!wRaf) wRaf = requestAnimationFrame(settleWheel);
+      }, { passive: false });
+    }
   }
 
   /* ---------- A · Slide-in drawer menu (ref: animated-menu) ---------- */
