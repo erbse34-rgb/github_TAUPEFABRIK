@@ -350,11 +350,13 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   padding-inline: var(--gutter);
 }
 .intro__logo { flex: none; }
-.intro__logo img {
+.intro__logo video {
   display: block;
-  width: clamp(8rem, 13.54vw, 260px);
-  aspect-ratio: 260 / 294;
+  width: clamp(7.4rem, 12.5vw, 240px);
+  aspect-ratio: 1 / 1;
   height: auto;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .intro__wordmark { flex: none; width: 100%; display: flex; justify-content: center; }
 .intro__wordmark img {
