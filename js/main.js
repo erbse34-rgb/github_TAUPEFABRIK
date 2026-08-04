@@ -258,6 +258,30 @@
   }
   applySound();
 
+  /* ---------- A4 · Facts section: custom cursor over "Companies" row ----------
+     Desktop only. While the pointer is over the row, the native cursor is
+     hidden and a replacement image is attached to the pointer with its
+     left-bottom edge at the original cursor position; it follows the pointer
+     until mouseleave, which restores the native cursor. */
+  const factsCursor = $("#factsCursor");
+  const companiesRow = $('[data-cursor-swap="companies"]');
+  if (factsCursor && companiesRow && !isTouch) {
+    const moveFactsCursor = (e) => {
+      factsCursor.style.left = e.clientX + "px";
+      factsCursor.style.top = e.clientY + "px";
+    };
+    companiesRow.addEventListener("mouseenter", (e) => {
+      companiesRow.classList.add("is-cursor-hidden");
+      factsCursor.classList.add("is-visible");
+      moveFactsCursor(e);
+    });
+    companiesRow.addEventListener("mousemove", moveFactsCursor);
+    companiesRow.addEventListener("mouseleave", () => {
+      companiesRow.classList.remove("is-cursor-hidden");
+      factsCursor.classList.remove("is-visible");
+    });
+  }
+
   /* ---------- B · Countdown to 24 Jul 2027, 09:30 ---------- */
   const target = new Date(2027, 6, 24, 9, 30, 0).getTime();
   const cd = {

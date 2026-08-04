@@ -98,7 +98,7 @@
       <h2 class="yearfacts__title" id="yearfacts-title">Last year's facts</h2>
 
       <ul class="yearfacts__list">
-        <li class="yearfacts__row" tabindex="0">
+        <li class="yearfacts__row" tabindex="0" data-cursor-swap="companies">
           <svg class="yearfacts__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M23.1899 7.6004C23.0774 7.71196 22.9882 7.84468 22.9273 7.99091C22.8663 8.13714 22.835 8.29399 22.835 8.4524C22.835 8.61081 22.8663 8.76766 22.9273 8.91389C22.9882 9.06012 23.0774 9.19284 23.1899 9.3044L28.7099 14.8244H0.461922C0.143662 14.8244 -0.161563 14.9508 -0.386606 15.1759C-0.61165 15.4009 -0.738078 15.7061 -0.738078 16.0244C-0.738078 16.3427 -0.61165 16.6479 -0.386606 16.8729C-0.161563 17.098 0.143662 17.2244 0.461922 17.2244H28.6859L23.1899 22.7084C22.9664 22.9332 22.841 23.2374 22.841 23.5544C22.841 23.8714 22.9664 24.1756 23.1899 24.4004C23.4148 24.6239 23.7189 24.7494 24.0359 24.7494C24.3529 24.7494 24.6571 24.6239 24.8819 24.4004L32.5139 16.7684C32.6166 16.6698 32.6984 16.5515 32.7542 16.4206C32.8101 16.2896 32.8388 16.1488 32.8388 16.0064C32.8388 15.864 32.8101 15.7232 32.7542 15.5922C32.6984 15.4613 32.6166 15.343 32.5139 15.2444L24.8939 7.6004C24.7824 7.48793 24.6496 7.39865 24.5034 7.33773C24.3572 7.27681 24.2003 7.24544 24.0419 7.24544C23.8835 7.24544 23.7267 7.27681 23.5804 7.33773C23.4342 7.39865 23.3015 7.48793 23.1899 7.6004Z" fill="currentColor"/></svg>
           <span class="yearfacts__label">Companies</span>
           <span class="yearfacts__count" aria-hidden="true"><span class="yearfacts__count-sep">|</span><span class="yearfacts__count-num" data-count-target="102">000</span></span>
@@ -119,6 +119,11 @@
           <span class="yearfacts__count" aria-hidden="true"><span class="yearfacts__count-sep">|</span><span class="yearfacts__count-num" data-count-target="26">000</span></span>
         </li>
       </ul>
+
+      <!-- Custom cursor shown while hovering the "Companies" row (desktop only) -->
+      <div class="facts-cursor" id="factsCursor" aria-hidden="true">
+        <img src="img/cursor_replace_image-A.png" alt="" draggable="false" />
+      </div>
     </section>
 
     <!-- ============================================================

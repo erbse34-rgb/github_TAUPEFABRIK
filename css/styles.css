@@ -445,6 +445,18 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .yearfacts__count-sep { font-weight: 300; margin-right: 0.4em; }
 .yearfacts__count-num { font-weight: 300; letter-spacing: -0.12em; font-variant-numeric: tabular-nums; }
 
+/* Custom cursor swap over the "Companies" row (desktop only, see main.js) */
+.yearfacts__row.is-cursor-hidden,
+.yearfacts__row.is-cursor-hidden * { cursor: none; }
+.facts-cursor {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  width: 220px;
+  opacity: 0; pointer-events: none;
+  transform: translate(0, -100%);   /* image's left-bottom edge sits at the cursor position */
+}
+.facts-cursor.is-visible { opacity: 1; }
+.facts-cursor img { width: 100%; height: auto; display: block; }
+
 /* =============================================================
    C · SECTION 020 — OVERVIEW
    ============================================================= */
