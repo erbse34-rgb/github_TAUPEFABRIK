@@ -162,8 +162,6 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   border-bottom: 1px solid transparent;
 }
 .nav.is-scrolled {
-  background: rgba(31, 31, 31, 0.82);
-  backdrop-filter: saturate(140%) blur(12px);
   border-bottom-color: var(--line);
 }
 .nav__inner { display: flex; align-items: center; gap: 1rem; width: 100%; }
@@ -363,8 +361,8 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* native footage is 240×240; scale(240/216) crops an extra 12px off each edge */
-  transform: scale(1.11111);
+  /* native footage is 240×240; scale(240/210) crops an extra 15px off each edge */
+  transform: scale(1.142857);
 }
 .intro__wordmark { flex: none; width: 100%; display: flex; justify-content: center; }
 .intro__wordmark img {

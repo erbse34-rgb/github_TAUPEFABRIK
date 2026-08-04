@@ -27,13 +27,14 @@
   const mottoNext = $("#motto");
   if (introSection && mottoNext && !reduceMotion) {
     const MAX_DRIFT = 120;   // px intro drifts upward across the whole hand-off
+    const SPEED = 1.3;       // effect resolves this much faster than raw scroll distance
     const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
     const easeOut = (t) => 1 - (1 - t) * (1 - t);
     let iTicking = false;
     const applyIntroParallax = () => {
       iTicking = false;
       const range = mottoNext.offsetTop || 1;   // scroll distance until Motto fully covers intro
-      const p = easeOut(clamp01(window.scrollY / range));
+      const p = easeOut(clamp01((window.scrollY * SPEED) / range));
       introSection.style.transform = `translate3d(0, ${-p * MAX_DRIFT}px, 0)`;
       introSection.style.opacity = String(Math.max(0, 1 - p * 1.15));
     };
@@ -161,7 +162,7 @@
        Speed ramps from MIN_FACTOR up to normal (ease-in curve) as the zone
        completes. Touch devices keep native momentum scrolling. */
     if (!isTouch) {
-      const SLOW_ZONE = 50;       // px of scroll distance the deceleration spans
+      const SLOW_ZONE = 30;       // px of scroll distance the deceleration spans
       const MIN_FACTOR = 0.16;    // scroll speed multiplier at the start of the zone
       const easeIn = (t) => t * t;
       let virtualY = window.scrollY;
