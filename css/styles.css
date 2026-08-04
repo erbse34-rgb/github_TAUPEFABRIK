@@ -22,6 +22,8 @@
   --facts-row-bg-hover: rgba(0, 179, 190, 0.24);
   --facts-kicker: #a7a7a7;
 
+  --intro-navy: #102f6c;                 /* Section 003 — INTRO gradient top */
+
   --text: #f5f5f3;
   --muted: #a6a6a0;
   --muted-2: #929289;
@@ -80,6 +82,12 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   transition: top var(--t-fast) var(--ease);
 }
 .skip-link:focus { top: 0; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 /* ---------- Layout helpers ---------- */
 .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
@@ -322,6 +330,70 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   display: none; place-items: center;
 }
 .sound-fallback img { width: 100%; height: 100%; object-fit: contain; }
+
+/* =============================================================
+   A1 · SECTION 003 — INTRO
+   Figma frame is desktop-only (1920×824); tablet/mobile values
+   below are scaled proportionally from the desktop spec since no
+   tablet/mobile frame was provided.
+   ============================================================= */
+.intro {
+  position: relative;
+  background: linear-gradient(180deg, var(--intro-navy) 0%, var(--bg) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.5rem, 0.57vw, 0.6875rem);
+  padding-block: clamp(2.5rem, 5.86vw, 7.03rem);
+  padding-inline: var(--gutter);
+}
+.intro__logo { flex: none; }
+.intro__logo img {
+  display: block;
+  width: clamp(8rem, 13.54vw, 260px);
+  aspect-ratio: 260 / 294;
+  height: auto;
+}
+.intro__wordmark { flex: none; width: 100%; display: flex; justify-content: center; }
+.intro__wordmark img {
+  display: block;
+  width: clamp(14rem, 44.91vw, 862.29px);
+  aspect-ratio: 862.29 / 86.02;
+  height: auto;
+}
+.intro__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--ff-body);
+  font-size: clamp(1.15rem, 1.67vw, 2rem);
+  color: var(--text);
+}
+.intro__meta-date { font-weight: 600; }
+.intro__meta-sep { font-weight: 300; color: var(--muted); }
+.intro__meta-loc { font-weight: 300; }
+.intro__cta { margin-top: clamp(1.5rem, 2.71vw, 3.25rem); }
+.intro__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--facts-accent);
+  color: #fff;
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.29vw, 2.75rem);
+  line-height: normal;
+  padding: clamp(0.9rem, 1.15vw, 1.375rem) clamp(1.6rem, 2.92vw, 3.5rem);
+  border-radius: 80px;
+  white-space: nowrap;
+  transition: filter var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.intro__btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.intro__btn:active { transform: translateY(0); }
 
 /* =============================================================
    A2 · SECTION 005 — MOTTOSECTION (scroll-pinned image reveal)
@@ -654,12 +726,15 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   .map__grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .yearfacts__row { border-radius: 8px; }
+  .intro { gap: 0.5rem; }
 }
 
 @media (max-width: 768px) {
   .yearfacts { gap: 1.5rem; }
   .yearfacts__row { align-items: flex-start; }
   .yearfacts__label { word-break: break-word; }
+  .intro__meta { flex-direction: column; gap: 0.3rem; }
+  .intro__meta-sep { display: none; }
 }
 
 @media (max-width: 560px) {
