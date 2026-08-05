@@ -17,32 +17,6 @@
   onScrollNav();
   window.addEventListener("scroll", onScrollNav, { passive: true });
 
-  /* ---------- A1 · Section 003 — INTRO: pinned parallax hand-off into Motto ----------
-     Intro is `position: sticky; top:0` (CSS), so it holds its place at the top
-     of the viewport while Motto — the next section, later in the DOM — scrolls
-     up from below and paints over it. While that hand-off plays out, intro
-     drifts upward a short distance and fades, so it visibly lingers and lets
-     go more slowly than Motto takes to come into focus. */
-  const introSection = $("#intro");
-  const mottoNext = $("#motto");
-  if (introSection && mottoNext && !reduceMotion) {
-    const MAX_DRIFT = 120;   // px intro drifts upward across the whole hand-off
-    const SPEED = 0.12;      // effect resolves at 12% of raw scroll speed (heavily slowed down)
-    const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
-    const easeOut = (t) => 1 - (1 - t) * (1 - t);
-    let iTicking = false;
-    const applyIntroParallax = () => {
-      iTicking = false;
-      const range = mottoNext.offsetTop || 1;   // scroll distance until Motto fully covers intro
-      const p = easeOut(clamp01((window.scrollY * SPEED) / range));
-      introSection.style.transform = `translate3d(0, ${-p * MAX_DRIFT}px, 0)`;
-    };
-    const onScrollIntro = () => { if (!iTicking) { iTicking = true; requestAnimationFrame(applyIntroParallax); } };
-    window.addEventListener("scroll", onScrollIntro, { passive: true });
-    window.addEventListener("resize", applyIntroParallax);
-    applyIntroParallax();
-  }
-
   /* ---------- B · Hero parallax: text rows lag behind the image ----------
      Decent effect that plays out over the first 40% of the viewport: by the
      time you've scrolled 0.4×vh the parallax has fully resolved, then holds. */
