@@ -27,7 +27,7 @@
   const mottoNext = $("#motto");
   if (introSection && mottoNext && !reduceMotion) {
     const MAX_DRIFT = 120;   // px intro drifts upward across the whole hand-off
-    const SPEED = 0.9;       // effect resolves at 90% of raw scroll speed (decently slowed down)
+    const SPEED = 0.12;      // effect resolves at 12% of raw scroll speed (heavily slowed down)
     const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
     const easeOut = (t) => 1 - (1 - t) * (1 - t);
     let iTicking = false;
