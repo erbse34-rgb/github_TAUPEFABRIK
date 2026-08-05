@@ -100,7 +100,7 @@ h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 600; line-height: 
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #00b3be;
   display: inline-flex; align-items: center; gap: 0.6rem;
   margin-bottom: 1.4rem;
 }
