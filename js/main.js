@@ -141,11 +141,16 @@
     const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
 
     /* Flashlight reveal: over the first FLASH share of each image's own
-       fade-in, a soft radial "beam" grows from the centre (fast start, easing
-       out) instead of the image just materialising uniformly, with a brief
-       brightness flare that settles back to normal as the beam finishes
-       opening. Skips img05, which is the always-visible base layer. */
-    const FLASH = 0.35;
+       fade-in, a soft radial "beam" snaps open from the centre (quick,
+       eased-back overshoot for a minimal bounce) instead of the image just
+       materialising uniformly, with a brief brightness flare that settles
+       back to normal as the beam finishes opening. Skips img05, which is
+       the always-visible base layer. */
+    const FLASH = 0.12;
+    const easeOutBackSoft = (x) => {
+      const c1 = 1.2, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
     const applyFlash = (img, t) => {
       if (t <= 0 || t >= FLASH) {
         img.style.maskImage = img.style.webkitMaskImage = "";
@@ -153,7 +158,7 @@
         return;
       }
       const ft = t / FLASH;
-      const eased = Math.sqrt(ft);
+      const eased = Math.max(0, easeOutBackSoft(ft));
       const radius = eased * 70;
       const feather = 18;
       const grad = `radial-gradient(circle at 50% 50%, #fff 0%, #fff ${radius}%, transparent ${Math.min(100, radius + feather)}%)`;
