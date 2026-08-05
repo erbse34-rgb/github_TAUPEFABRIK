@@ -547,12 +547,12 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   text-transform: uppercase; color: var(--facts-accent);
 }
 
-.summitvoices__viewport { overflow-x: auto; scrollbar-width: none; padding-left: var(--gutter); scroll-padding-left: var(--gutter); }
+.summitvoices__viewport { overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter); }
 .summitvoices__viewport::-webkit-scrollbar { display: none; }
 
 .summitvoices__track {
-  display: flex; align-items: flex-end; gap: clamp(1rem, 2vw, 1.5rem);
-  width: max-content; padding-right: var(--gutter); padding-bottom: 4px;
+  display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%; min-width: max-content; margin: 0 auto; padding-bottom: 4px;
 }
 
 .summitvoices__card {
