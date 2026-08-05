@@ -590,7 +590,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
 .voices__head { margin-bottom: clamp(2rem, 5vh, 3rem); }
 .voices__stack { position: relative; }
 .voice-card {
-  position: sticky; top: calc(var(--nav-h) + 4vh);
+  position: sticky; top: 50%;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3rem);
   margin-bottom: 1.5rem;

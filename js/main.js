@@ -324,8 +324,7 @@
   /* ---------- D · Voices: scroll-stacked cards ---------- */
   const voiceCards = $$(".voice-card");
   if (voiceCards.length && !reduceMotion) {
-    const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 76;
-    const stickyTop = navH + window.innerHeight * 0.04;
+    const stickyTop = window.innerHeight * 0.5;
     let ticking = false;
     const update = () => {
       ticking = false;
@@ -337,7 +336,7 @@
         }
         const scale = Math.max(0.86, 1 - above * 0.045);
         const lift = above * -10;
-        card.style.transform = `translateY(${lift}px) scale(${scale})`;
+        card.style.transform = `translateY(calc(-50% + ${lift}px)) scale(${scale})`;
         card.style.opacity = String(Math.max(0.5, 1 - above * 0.14));
       });
     };
