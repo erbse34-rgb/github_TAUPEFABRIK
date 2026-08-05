@@ -350,6 +350,7 @@ body.menu-open .nav__drawer-list a { animation: drawerItemIn 520ms cubic-bezier(
   border-radius: 50%;
   overflow: hidden;
   margin-bottom: 3em;   /* extra distance to the wordmark, on top of the flex gap */
+  box-shadow: 0 0 24px #00AAFF;
 }
 .intro__logo video {
   display: block;
