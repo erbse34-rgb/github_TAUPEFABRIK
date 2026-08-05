@@ -139,16 +139,51 @@
     const START25 = START20 + FADE20;            // 750
     const START30 = START25 + FADE25;            // 1000
     const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+
+    /* Flashlight reveal: over the first FLASH share of each image's own
+       fade-in, a soft radial "beam" grows from the centre (fast start, easing
+       out) instead of the image just materialising uniformly, with a brief
+       brightness flare that settles back to normal as the beam finishes
+       opening. Skips img05, which is the always-visible base layer. */
+    const FLASH = 0.35;
+    const applyFlash = (img, t) => {
+      if (t <= 0 || t >= FLASH) {
+        img.style.maskImage = img.style.webkitMaskImage = "";
+        img.style.filter = "";
+        return;
+      }
+      const ft = t / FLASH;
+      const eased = Math.sqrt(ft);
+      const radius = eased * 70;
+      const feather = 18;
+      const grad = `radial-gradient(circle at 50% 50%, #fff 0%, #fff ${radius}%, transparent ${Math.min(100, radius + feather)}%)`;
+      img.style.maskImage = grad;
+      img.style.webkitMaskImage = grad;
+      img.style.filter = `brightness(${(1 + 0.9 * (1 - ft)).toFixed(3)})`;
+    };
+
     let mTicking = false;
     const applyMotto = () => {
       mTicking = false;
       const p = window.scrollY - motto.offsetTop;
-      img10.style.opacity = String(clamp01(p / FADE10));
-      img15.style.opacity = String(clamp01((p - START15) / FADE15));
-      img17.style.opacity = String(clamp01((p - START17) / FADE17));
-      img20.style.opacity = String(clamp01((p - START20) / FADE20));
-      img25.style.opacity = String(clamp01((p - START25) / FADE25));
-      img30.style.opacity = String(clamp01((p - START30) / FADE30));
+      const t10 = clamp01(p / FADE10);
+      const t15 = clamp01((p - START15) / FADE15);
+      const t17 = clamp01((p - START17) / FADE17);
+      const t20 = clamp01((p - START20) / FADE20);
+      const t25 = clamp01((p - START25) / FADE25);
+      const t30 = clamp01((p - START30) / FADE30);
+      img10.style.opacity = String(t10);
+      img15.style.opacity = String(t15);
+      img17.style.opacity = String(t17);
+      img20.style.opacity = String(t20);
+      img25.style.opacity = String(t25);
+      img30.style.opacity = String(t30);
+      applyFlash(img10, t10);
+      applyFlash(img15, t15);
+      applyFlash(img17, t17);
+      applyFlash(img20, t20);
+      applyFlash(img25, t25);
+      applyFlash(img30, t30);
     };
     const onScrollMotto = () => { if (!mTicking) { mTicking = true; requestAnimationFrame(applyMotto); } };
     window.addEventListener("scroll", onScrollMotto, { passive: true });
