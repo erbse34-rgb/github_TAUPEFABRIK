@@ -378,6 +378,51 @@
     update();
   }
 
+  /* ---------- C1 · Summit voices: speaker carousel ---------- */
+  const svTrack = $("#summitvoicesTrack");
+  if (svTrack) {
+    const svViewport = svTrack.parentElement;
+    const svCards = $$(".summitvoices__card", svTrack);
+    const svPrev = $("#summitvoicesPrev");
+    const svNext = $("#summitvoicesNext");
+
+    const svUpdateNav = () => {
+      svPrev.disabled = svViewport.scrollLeft <= 4;
+      svNext.disabled = svViewport.scrollLeft >= svViewport.scrollWidth - svViewport.clientWidth - 4;
+    };
+
+    const svUpdateActive = () => {
+      const center = svViewport.scrollLeft + svViewport.clientWidth / 2;
+      let closest = svCards[0];
+      let closestDist = Infinity;
+      svCards.forEach((card) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - center);
+        if (dist < closestDist) { closestDist = dist; closest = card; }
+      });
+      svCards.forEach((card) => card.classList.toggle("is-active", card === closest));
+    };
+
+    const svScrollBy = (dir) => {
+      const step = (svCards[0]?.offsetWidth || 320) + 24;
+      svViewport.scrollBy({ left: dir * step, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+
+    svPrev.addEventListener("click", () => svScrollBy(-1));
+    svNext.addEventListener("click", () => svScrollBy(1));
+
+    let svTicking = false;
+    svViewport.addEventListener("scroll", () => {
+      if (!svTicking) {
+        svTicking = true;
+        requestAnimationFrame(() => { svUpdateNav(); svUpdateActive(); svTicking = false; });
+      }
+    }, { passive: true });
+    window.addEventListener("resize", () => { svUpdateNav(); svUpdateActive(); });
+
+    svUpdateNav();
+  }
+
   /* ---------- E · Flip cards: tap + keyboard ---------- */
   $$(".flip").forEach((flip) => {
     const flipIt = () => flip.classList.toggle("is-flipped");
